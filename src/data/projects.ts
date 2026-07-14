@@ -1,0 +1,88 @@
+import type { Project } from './types';
+
+export const projects: Project[] = [
+  {
+    id: 'clinic-management-system',
+    name: 'Clinic Management System',
+    tagline: 'Full patient lifecycle management for a real, operating clinic.',
+    tech: ['React', 'Firebase', 'Firestore'],
+    highlights: [
+      'Patient management with searchable medical records',
+      'QR / barcode check-in for fast, contactless queuing',
+      'Inventory management for medicine and supplies',
+      'Live dashboard for daily clinic operations',
+      'Exportable operational and patient reports',
+    ],
+    category: 'web',
+    metric: '4,200+ patient records',
+    accent: 'blue',
+  },
+  {
+    id: 'inventory-management-system',
+    name: 'Inventory Management System',
+    tagline: 'Department-scoped inventory tracking with accountable borrowing.',
+    tech: ['React', 'Firebase'],
+    highlights: [
+      'Department-based inventory segmentation',
+      'End-to-end borrowing and return workflow',
+      'Usage and stock-level reports',
+      'Role-based access for admins and department staff',
+    ],
+    category: 'web',
+    accent: 'purple',
+  },
+  {
+    id: 'vanta-academic-system',
+    name: 'Vanta Academic System',
+    tagline: 'Academic operations platform built around attendance and grading.',
+    tech: ['React', 'Firebase'],
+    highlights: [
+      'QR-based attendance for faculty and students',
+      'Grade management with structured record-keeping',
+      'Exportable academic reports',
+      'Five distinct user roles with scoped permissions',
+    ],
+    category: 'web',
+    accent: 'teal',
+  },
+  {
+    id: 'talent-bridge',
+    name: 'Talent Bridge',
+    tagline: 'Multi-role job portal connecting companies and applicants.',
+    tech: ['React', 'Firebase'],
+    highlights: [
+      'Multi-role job portal for applicants and employers',
+      'Company management and job post workflows',
+      'Resume upload and applicant tracking',
+      'Marketing-ready landing pages',
+    ],
+    category: 'web',
+    accent: 'blue',
+  },
+  {
+    id: 'tech-blitz',
+    name: 'Tech Blitz',
+    tagline: 'Competitive coding and tournament platform for student developers.',
+    tech: ['React', 'Supabase'],
+    highlights: [
+      'Competitive coding challenges and tournaments',
+      'Structured bracket and scoring system',
+      'Supabase-backed real-time data',
+    ],
+    category: 'web',
+    accent: 'purple',
+  },
+  {
+    id: 'fresh-start',
+    name: 'Fresh Start',
+    tagline: 'Mobile habit-tracking app supporting vaping cessation.',
+    tech: ['Mobile App'],
+    highlights: [
+      'Daily habit and streak tracking',
+      'Progress visualization to reinforce cessation goals',
+      'Designed around behavioral check-ins',
+    ],
+    category: 'mobile',
+    accent: 'teal',
+  },
+];
