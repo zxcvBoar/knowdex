@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { ArrowDown, Download, Mail, FolderGit2 } from 'lucide-react';
 
 const ROLES = [
-  'Full-Stack Developer',
-  'Backend Developer',
-  'Computer Science Graduate',
-  'Information Systems Builder',
+  'building backend systems',
+  'shipping full-stack products',
+  'solving real problems',
+  'learning something new',
 ];
 
 function useTypewriter(words: string[], typingMs = 55, pauseMs = 1400, deletingMs = 30) {
@@ -49,62 +49,60 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center pt-28 pb-20"
+      className="relative flex min-h-screen items-center pt-32 pb-20"
       aria-label="Introduction"
     >
       <div className="section-container">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface-glass px-4 py-1.5 backdrop-blur-md"
+            className="font-mono text-xs font-medium uppercase tracking-[0.35em] text-accent-blue"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-green" />
-            </span>
-            Open to Software Engineering &amp; IT roles
+            Know Dex
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl md:text-6xl"
+            className="mt-5 font-display text-6xl font-semibold leading-[0.95] tracking-tighter text-ink sm:text-7xl md:text-8xl lg:text-[7.5rem]"
           >
-            Kim Dexter Diano
+            Kim Dexter
+            <br />
+            Diano
           </motion.h1>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-5 flex items-center justify-center"
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-8 flex items-center justify-center"
           >
-            <div className="inline-flex items-center rounded-lg border border-border-soft bg-surface-glass px-4 py-2 font-mono text-sm text-ink-secondary backdrop-blur-md sm:text-base">
-              <span className="text-accent-blue">kim@portfolio</span>
-              <span className="mx-1 text-ink-muted">:~$</span>
-              <span className="text-ink">&nbsp;{typed}</span>
-              <span className="ml-0.5 inline-block h-4 w-[2px] animate-blink bg-accent-purple sm:h-5" />
+            <div className="inline-flex max-w-full items-center rounded-lg border border-border-soft bg-surface-glass px-4 py-2 font-mono text-sm text-ink-secondary backdrop-blur-md sm:text-base">
+              <span className="text-accent-purple">$</span>
+              <span className="ml-2 truncate text-ink">{typed}</span>
+              <span className="ml-0.5 inline-block h-4 w-[2px] shrink-0 animate-blink bg-accent-blue sm:h-5" />
             </div>
           </motion.div>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-ink-secondary sm:text-lg"
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="mx-auto mt-7 max-w-2xl text-balance text-base leading-relaxed text-ink-secondary sm:text-lg"
           >
-            Computer Science graduate specializing in full-stack web development, backend
-            systems, databases, and information systems. Passionate about building scalable,
-            practical software solutions.
+            I&apos;m a Computer Science graduate who likes turning messy, real-world problems
+            into software that actually works. Most of what I build lives across the stack, but
+            I&apos;m happiest in the backend and the data underneath it — figuring out how a
+            system should behave, then making it hold up in practice.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
             className="mt-10 flex flex-wrap items-center justify-center gap-3"
           >
             <button onClick={() => scrollTo('projects')} className="btn-primary">
@@ -119,6 +117,19 @@ export default function Hero() {
               <Mail size={16} />
               Contact Me
             </button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface-glass px-4 py-1.5 backdrop-blur-md"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-green" />
+            </span>
+            <span className="font-mono text-xs text-ink-secondary">Open to new opportunities</span>
           </motion.div>
         </div>
       </div>

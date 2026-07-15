@@ -7,9 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "resume": "python scripts/generate_resume.py",
-    "deploy:firebase": "firebase deploy --only hosting"
+    "lint": "eslint .",
+    "preview": "vite preview"
   },
   "dependencies": {
     "framer-motion": "^11.2.10",
@@ -31,6 +30,5 @@
     "tailwindcss": "^3.4.4",
     "typescript": "^5.4.5",
     "vite": "^5.3.1"
-
   }
 }

@@ -1,5 +1,5 @@
-import { Check, Smartphone, Globe } from 'lucide-react';
-import type { Project } from '../data/types';
+import { Check, Smartphone, Globe, GraduationCap, Sparkles } from 'lucide-react';
+import type { Project, ProjectStatus } from '../data/types';
 
 const accentMap = {
   blue: {
@@ -22,6 +22,12 @@ const accentMap = {
   },
 } as const;
 
+const statusMap: Record<ProjectStatus, { label: string; icon: typeof GraduationCap | null }> = {
+  thesis: { label: 'Thesis Project', icon: GraduationCap },
+  ongoing: { label: 'In Progress', icon: null },
+  personal: { label: 'Personal Project', icon: Sparkles },
+};
+
 function initials(name: string) {
   return name
     .split(' ')
@@ -35,10 +41,11 @@ function initials(name: string) {
 export default function ProjectCard({ project }: { project: Project }) {
   const accent = accentMap[project.accent];
   const isMobile = project.category === 'mobile';
+  const status = project.status ? statusMap[project.status] : null;
+  const StatusIcon = status?.icon;
 
   return (
     <div className={`card card-hover group flex h-full flex-col overflow-hidden ${accent.ring}`}>
-      {/* Visual placeholder header */}
       <div
         className="relative flex h-40 items-center justify-center overflow-hidden"
         style={{ background: `linear-gradient(135deg, ${accent.from}22, ${accent.to}11)` }}
@@ -51,7 +58,6 @@ export default function ProjectCard({ project }: { project: Project }) {
             backgroundSize: '18px 18px',
           }}
         />
-        {/* Mock window chrome */}
         <div className="absolute left-4 top-4 flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-ink-muted/30" />
           <span className="h-2.5 w-2.5 rounded-full bg-ink-muted/30" />
@@ -74,20 +80,37 @@ export default function ProjectCard({ project }: { project: Project }) {
         </span>
 
         {project.metric && (
-          <span className="absolute bottom-3 right-3 rounded-full border border-border-soft bg-base/70 px-3 py-1 font-mono text-[11px] text-white/80 backdrop-blur-md">
+          <span className="absolute bottom-3 right-3 rounded-full border border-border-soft bg-base/70 px-3 py-1 font-mono text-[11px] text-ink-secondary backdrop-blur-md">
             {project.metric}
           </span>
         )}
       </div>
 
-      {/* Content */}
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-lg font-medium text-white">{project.name}</h3>
-        <p className="mt-1.5 text-sm text-white/80">{project.tagline}</p>
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-lg font-medium leading-snug text-ink">
+            {project.name}
+          </h3>
+          {status && (
+            <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-border-soft bg-surface/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-ink-secondary">
+              {StatusIcon ? (
+                <StatusIcon size={11} />
+              ) : (
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-green" />
+                </span>
+              )}
+              {status.label}
+            </span>
+          )}
+        </div>
 
-        <ul className="mt-4 flex-1 space-y-2">
+        <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{project.tagline}</p>
+
+        <ul className="mt-4 flex-1 space-y-2.5">
           {project.highlights.map((point) => (
-            <li key={point} className="flex items-start gap-2 text-sm text-white/80">
+            <li key={point} className="flex items-start gap-2 text-sm text-ink-secondary">
               <Check size={14} className={`mt-0.5 shrink-0 ${accent.text}`} />
               <span>{point}</span>
             </li>
@@ -98,7 +121,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           {project.tech.map((t) => (
             <span
               key={t}
-              className="rounded-md bg-surface/70 px-2.5 py-1 font-mono text-[11px] text-white/80"
+              className="rounded-md bg-surface/70 px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
             >
               {t}
             </span>

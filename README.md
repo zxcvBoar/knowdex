@@ -50,30 +50,57 @@ All copy lives in `src/data/`, not hardcoded in components:
 
 Update these files to change site content without touching component code.
 
+## Image Assets
+
+`public/images/` is organized by purpose — `profile/`, `projects/`, `certificates/`,
+`awards/`, `experience/`, `education/`, `icons/`, and `misc/`. Each folder is tracked with a
+`.gitkeep` placeholder; drop real images in and reference them from `src/data/` or the
+relevant component. See `public/images/README.md` for details.
+
 ## Replacing the Resume
 
-The **Download Resume** button links to `/public/resume.pdf`. A placeholder resume built from
-the content in this portfolio is included — replace `public/resume.pdf` with your own file
-(same filename) to update it.
-
-### Regenerating the Placeholder Resume
-
-If you want to regenerate the placeholder resume from the script, install Python and run:
+The **Download Resume** button links to `/public/resume.pdf`. It's generated from
+`scripts/generate_resume.py` (requires `pip install reportlab`):
 
 ```bash
-pip install -r requirements.txt
-python scripts/generate_resume.py
+python3 scripts/generate_resume.py
 ```
 
-This writes `public/resume.pdf` and makes sure the `public` directory exists.
+Edit the content directly in that script, then re-run it to regenerate the PDF. You can also
+swap `public/resume.pdf` for your own file directly — just keep the filename the same.
 
 ## Deployment
 
-This is a static site after `npm run build` — deploy the `dist/` folder to any static host.
+This is a static site after `npm run build` — deploy the `dist/` folder anywhere, or use one
+of the two included GitHub Actions workflows for automatic deploys on every push to `main`.
 
-- **Vercel**: connect the repo and use build command `npm run build` with output directory `dist`. The included `vercel.json` also configures the Vite static build.
-- **Firebase Hosting**: `firebase.json` is configured to serve `dist/` with SPA rewrites. Use the GitHub Action in `.github/workflows/firebase-deploy.yml` for automatic deploys from `main`.
-- **GitHub Actions**: a Vercel workflow is also included for automatic Vercel deploys from `main` when the required secrets are configured.
+### Deploy to Firebase Hosting
+
+Workflow: `.github/workflows/firebase-deploy.yml`
+
+1. Update `.firebaserc` with your real Firebase project ID (replace `your-firebase-project-id`)
+2. In your GitHub repo, add these secrets under **Settings → Secrets and variables → Actions**:
+   - `FIREBASE_SERVICE_ACCOUNT` — a Firebase service account JSON key with Hosting deploy access
+   - `FIREBASE_PROJECT_ID` — your Firebase project ID
+3. Push to `main` — the workflow builds the site and deploys `dist/` to Firebase Hosting
+
+### Deploy to Vercel
+
+Workflow: `.github/workflows/vercel-deploy.yml`
+
+1. Link the project once locally with `vercel link` (or create the project in the Vercel
+   dashboard) to get your org and project IDs
+2. Add these repo secrets:
+   - `VERCEL_TOKEN` — a personal Vercel access token
+   - `VERCEL_ORG_ID` — your Vercel organization/team ID
+   - `VERCEL_PROJECT_ID` — the Vercel project ID
+3. Push to `main` — the workflow builds via the Vercel CLI and deploys to production
+
+### Other static hosts
+
+- **Netlify**: connect the repo, build command `npm run build`, output directory `dist`
+- **GitHub Pages**: push `dist/` to a `gh-pages` branch, or adapt one of the included workflows
+- **Any static host**: upload the contents of `dist/` directly
 
 ## Accessibility Notes
 

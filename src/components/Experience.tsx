@@ -1,17 +1,13 @@
 import { Briefcase, CheckCircle2 } from 'lucide-react';
 import { experience } from '../data/profile';
 import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
 
 export default function Experience() {
   return (
     <section id="experience" className="relative py-24 sm:py-32" aria-label="Experience">
       <div className="section-container">
-        <Reveal>
-          <p className="eyebrow">// 04 — Experience</p>
-          <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
-            Experience
-          </h2>
-        </Reveal>
+        <SectionHeading eyebrow="// Experience" lines={["Where I've", 'put in the work.']} />
 
         <div className="mt-12 space-y-6">
           {experience.map((job, i) => (
@@ -34,7 +30,11 @@ export default function Experience() {
                   </span>
                 </div>
 
-                <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <p className="mt-5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                  {job.summary}
+                </p>
+
+                <ul className="mt-6 grid grid-cols-1 gap-3 border-t border-border-soft pt-6 sm:grid-cols-2">
                   {job.responsibilities.map((r) => (
                     <li key={r} className="flex items-start gap-2.5 text-sm text-ink-secondary">
                       <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent-purple" />
