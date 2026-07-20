@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, Mail, FolderGit2 } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, FolderGit2 } from 'lucide-react';
 
 const ROLES = [
-  'Full-Stack Developer',
-  'Backend Developer',
-  'Computer Science Graduate',
-  'Information Systems Builder',
+  'building backend systems',
+  'shipping full-stack products',
+  'solving real problems',
+  'learning something new',
 ];
 
 function useTypewriter(words: string[], typingMs = 55, pauseMs = 1400, deletingMs = 30) {
@@ -49,75 +49,88 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center pt-28 pb-20"
+      className="relative flex min-h-screen items-center overflow-hidden pt-32 pb-16"
       aria-label="Introduction"
     >
-      <div className="section-container">
-        <div className="mx-auto max-w-3xl text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface-glass px-4 py-1.5 backdrop-blur-md"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-green" />
-            </span>
-            Open to Software Engineering &amp; IT roles
-          </motion.p>
+      <div className="section-container w-full">
+        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="eyebrow"
+            >
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-green" />
+              </span>
+              Know Dex &mdash; open to new opportunities
+            </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl md:text-6xl"
-          >
-            Kim Dexter Diano
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+              className="mt-6 font-display text-6xl font-semibold leading-[0.94] tracking-tight text-ink sm:text-7xl md:text-8xl lg:text-[6.5rem]"
+            >
+              Kim Dexter
+              <br />
+              Diano.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-8 max-w-xl text-balance text-base leading-relaxed text-ink-secondary sm:text-lg"
+            >
+              I&apos;m a Computer Science graduate who likes turning messy, real-world problems
+              into software that actually works. Most of what I build lives across the stack,
+              but I&apos;m happiest in the backend and the data underneath it.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.42 }}
+              className="mt-9 flex flex-wrap items-center gap-3"
+            >
+              <button onClick={() => scrollTo('projects')} className="btn-primary">
+                <FolderGit2 size={16} />
+                View Projects
+              </button>
+              <a href="/Name_Resume.pdf" download="Name_Resume.pdf" className="btn-secondary">
+                <Download size={16} />
+                Download Resume
+              </a>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-5 flex items-center justify-center"
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="lg:col-span-4"
           >
-            <div className="inline-flex items-center rounded-lg border border-border-soft bg-surface-glass px-4 py-2 font-mono text-sm text-ink-secondary backdrop-blur-md sm:text-base">
-              <span className="text-accent-blue">kim@portfolio</span>
-              <span className="mx-1 text-ink-muted">:~$</span>
-              <span className="text-ink">&nbsp;{typed}</span>
-              <span className="ml-0.5 inline-block h-4 w-[2px] animate-blink bg-accent-purple sm:h-5" />
-            </div>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-ink-secondary sm:text-lg"
-          >
-            Computer Science graduate specializing in full-stack web development, backend
-            systems, databases, and information systems. Passionate about building scalable,
-            practical software solutions.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-10 flex flex-wrap items-center justify-center gap-3"
-          >
-            <button onClick={() => scrollTo('projects')} className="btn-primary">
-              <FolderGit2 size={16} />
-              View Projects
-            </button>
-            <a href="/resume.pdf" download className="btn-secondary">
-              <Download size={16} />
-              Download Resume
-            </a>
-            <button onClick={() => scrollTo('contact')} className="btn-secondary">
-              <Mail size={16} />
-              Contact Me
+            <button
+              onClick={() => scrollTo('contact')}
+              className="group flex w-full flex-col justify-between gap-6 rounded-3xl border border-border-strong bg-surface p-6 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-7"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+                  $ status
+                </span>
+                <ArrowRight
+                  size={16}
+                  className="text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink"
+                />
+              </div>
+              <p className="font-display text-2xl font-medium leading-snug text-ink">
+                Currently {typed}
+                <span className="ml-0.5 inline-block h-5 w-[2px] translate-y-0.5 animate-pulse bg-accent-indigo" />
+              </p>
+              <p className="text-sm text-ink-secondary">Tap to get in touch &rarr;</p>
             </button>
           </motion.div>
         </div>
@@ -127,8 +140,8 @@ export default function Hero() {
         onClick={() => scrollTo('about')}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-ink-muted transition-colors hover:text-accent-blue"
+        transition={{ duration: 0.6, delay: 0.8 }}
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-ink-muted transition-colors hover:text-ink sm:block"
         aria-label="Scroll to About section"
       >
         <motion.span
