@@ -30,21 +30,20 @@ export default function Navbar() {
     >
       <div className="section-container">
         <div
-          className={`flex items-center justify-between rounded-2xl border border-border-soft px-4 py-3 backdrop-blur-xl transition-colors duration-300 sm:px-6 ${
-            scrolled ? 'bg-surface-glass shadow-card' : 'bg-transparent border-transparent'
+          className={`flex items-center justify-between rounded-2xl border px-4 py-3 backdrop-blur-xl transition-colors duration-300 sm:px-6 ${
+            scrolled
+              ? 'border-border-soft bg-surface-glass shadow-soft'
+              : 'border-transparent bg-transparent'
           }`}
         >
-          {/* Brand */}
           <button
             onClick={() => handleNavClick('home')}
-            className="font-mono text-sm font-medium text-ink transition-colors hover:text-accent-blue"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink font-display text-sm font-semibold text-surface transition-transform hover:scale-105"
             aria-label="Go to top"
           >
-            <span className="text-accent-blue">&lt;</span>KD
-            <span className="text-accent-purple"> /&gt;</span>
+            KD
           </button>
 
-          {/* Desktop nav */}
           <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
             {navSections.map((section) => {
               const isActive = activeId === section.id;
@@ -58,7 +57,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-surface-elevated border border-border-soft"
+                      className="absolute inset-0 rounded-full bg-paper-alt"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -74,9 +73,8 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Mobile toggle */}
           <button
-            className="rounded-lg border border-border-soft p-2 text-ink md:hidden"
+            className="rounded-lg border border-border-strong p-2 text-ink md:hidden"
             onClick={() => setIsOpen((v) => !v)}
             aria-expanded={isOpen}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -85,7 +83,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile nav */}
         <AnimatePresence>
           {isOpen && (
             <motion.nav
@@ -93,7 +90,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="mt-2 overflow-hidden rounded-2xl border border-border-soft bg-surface-glass backdrop-blur-xl md:hidden"
+              className="mt-2 overflow-hidden rounded-2xl border border-border-soft bg-surface-glass shadow-soft backdrop-blur-xl md:hidden"
               aria-label="Mobile"
             >
               <div className="flex flex-col p-2">
@@ -103,8 +100,8 @@ export default function Navbar() {
                     onClick={() => handleNavClick(section.id)}
                     className={`rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors ${
                       activeId === section.id
-                        ? 'bg-surface-elevated text-ink'
-                        : 'text-ink-secondary hover:bg-surface-elevated/60 hover:text-ink'
+                        ? 'bg-paper-alt text-ink'
+                        : 'text-ink-secondary hover:bg-paper-alt/60 hover:text-ink'
                     }`}
                   >
                     {section.label}

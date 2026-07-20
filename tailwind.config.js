@@ -5,50 +5,54 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: {
-          DEFAULT: '#05070D',
-          soft: '#080B15',
+        paper: {
+          DEFAULT: '#FAF8F3',
+          alt: '#F2EEE4',
+          deep: '#EDE8DB',
         },
         surface: {
-          DEFAULT: '#0D1120',
-          elevated: '#12172B',
-          glass: 'rgba(18, 23, 43, 0.55)',
+          DEFAULT: '#FFFFFF',
+          alt: '#F6F3EC',
+          glass: 'rgba(255, 255, 255, 0.7)',
         },
         border: {
-          DEFAULT: '#1F2740',
-          soft: 'rgba(255, 255, 255, 0.08)',
+          DEFAULT: '#E5DFD0',
+          soft: 'rgba(22, 22, 26, 0.08)',
+          strong: '#D8D0BC',
         },
         ink: {
-          DEFAULT: '#EEF1F8',
-          secondary: '#9AA3BE',
-          muted: '#6B7390',
+          DEFAULT: '#17171B',
+          secondary: '#57565F',
+          muted: '#8C8A91',
         },
         accent: {
-          blue: '#4C7CFF',
-          purple: '#9B6BFF',
-          teal: '#34D8C3',
-          green: '#34D399',
+          indigo: '#3733FF',
+          violet: '#8B5CF6',
+          coral: '#FF5A36',
+          green: '#12875A',
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
         body: ['"Inter"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       backgroundImage: {
-        'accent-gradient': 'linear-gradient(135deg, #4C7CFF 0%, #9B6BFF 100%)',
-        'accent-gradient-soft': 'linear-gradient(135deg, rgba(76,124,255,0.15) 0%, rgba(155,107,255,0.15) 100%)',
-        'radial-fade': 'radial-gradient(circle at 50% 0%, rgba(76,124,255,0.12), transparent 60%)',
+        'accent-gradient': 'linear-gradient(135deg, #3733FF 0%, #8B5CF6 100%)',
+        'accent-gradient-soft': 'linear-gradient(135deg, rgba(55,51,255,0.10) 0%, rgba(139,92,246,0.10) 100%)',
+        'radial-fade': 'radial-gradient(circle at 50% 0%, rgba(55,51,255,0.08), transparent 60%)',
+        grain: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E\")",
       },
       boxShadow: {
-        glow: '0 0 40px rgba(76, 124, 255, 0.15)',
-        'glow-purple': '0 0 40px rgba(155, 107, 255, 0.15)',
-        card: '0 8px 30px rgba(0, 0, 0, 0.35)',
+        soft: '0 1px 2px rgba(23,23,27,0.04), 0 8px 24px rgba(23,23,27,0.06)',
+        lift: '0 2px 4px rgba(23,23,27,0.05), 0 16px 40px rgba(23,23,27,0.10)',
+        glow: '0 0 0 1px rgba(55,51,255,0.08), 0 12px 32px rgba(55,51,255,0.16)',
+        card: '0 1px 2px rgba(23,23,27,0.04), 0 8px 24px rgba(23,23,27,0.06)',
       },
       animation: {
-        blob: 'blob 18s infinite ease-in-out',
-        'blob-slow': 'blob 26s infinite ease-in-out reverse',
-        blink: 'blink 1.1s step-end infinite',
+        blob: 'blob 20s infinite ease-in-out',
+        'blob-slow': 'blob 28s infinite ease-in-out reverse',
+        marquee: 'marquee 32s linear infinite',
         'fade-up': 'fadeUp 0.7s ease forwards',
       },
       keyframes: {
@@ -57,9 +61,9 @@ export default {
           '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
           '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
         },
-        blink: {
-          '0%, 100%': { opacity: 1 },
-          '50%': { opacity: 0 },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
         fadeUp: {
           '0%': { opacity: 0, transform: 'translateY(24px)' },
@@ -67,7 +71,7 @@ export default {
         },
       },
       maxWidth: {
-        content: '1180px',
+        content: '1240px',
       },
     },
   },

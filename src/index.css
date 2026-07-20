@@ -4,21 +4,20 @@
 
 @layer base {
   html {
-    background-color: #05070d;
+    background-color: #faf8f3;
   }
 
   body {
-    background-color: #05070d;
+    background-color: #faf8f3;
   }
 
   ::selection {
-    background-color: rgba(76, 124, 255, 0.35);
-    color: #eef1f8;
+    background-color: rgba(55, 51, 255, 0.14);
+    color: #17171b;
   }
 
-  /* Visible keyboard focus everywhere */
   :focus-visible {
-    outline: 2px solid #4c7cff;
+    outline: 2px solid #3733ff;
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -27,15 +26,15 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #05070d;
+    background: #faf8f3;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1f2740;
+    background: #d8d0bc;
     border-radius: 999px;
-    border: 2px solid #05070d;
+    border: 2px solid #faf8f3;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a3358;
+    background: #c3b89e;
   }
 }
 
@@ -45,7 +44,7 @@
   }
 
   .eyebrow {
-    @apply font-mono text-xs tracking-wide text-accent-blue/90 uppercase;
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.2em] text-accent-indigo uppercase;
   }
 
   .section-container {
@@ -53,32 +52,43 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent-gradient px-6 py-3 text-sm font-semibold text-white shadow-glow transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-surface transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-indigo;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface-elevated/60 px-6 py-3 text-sm font-semibold text-ink backdrop-blur-md transition-colors duration-200 hover:border-accent-blue/60 hover:bg-surface-elevated;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-ink hover:shadow-soft active:translate-y-0;
   }
 
   .card {
-    @apply rounded-2xl border border-border bg-surface-elevated/60 backdrop-blur-md transition-all duration-300;
+    @apply rounded-3xl border border-border bg-surface transition-all duration-300 ease-out;
   }
 
   .card-hover {
-    @apply hover:-translate-y-1 hover:border-accent-blue/40 hover:shadow-glow;
+    @apply hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-lift;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-ink-secondary transition-colors duration-200 hover:text-ink;
+  }
+
+  .index-number {
+    @apply font-display font-semibold text-border-strong;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(135deg, #4c7cff 0%, #9b6bff 100%);
+    background: linear-gradient(135deg, #3733ff 0%, #8b5cf6 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+
+  .bg-noise {
+    background-image: theme('backgroundImage.grain');
+  }
 }
 
-/* Respect reduced motion preference across the whole app */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

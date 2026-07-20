@@ -14,7 +14,7 @@ export default function Footer() {
           <p className="text-xs text-ink-muted">&copy; {new Date().getFullYear()}</p>
           <button
             onClick={scrollTop}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border-soft text-ink-secondary transition-colors hover:border-accent-blue/50 hover:text-accent-blue"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-ink-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:text-ink"
             aria-label="Back to top"
           >
             <ArrowUp size={15} />
